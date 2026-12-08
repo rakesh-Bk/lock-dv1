@@ -1,5 +1,6 @@
 import { ShapeMatchGame } from './shapeMatch.js';
 import { TargetShooterGame } from './targetShooter.js';
+import { MemoryGame } from './memoryGame.js';
 
 let activeGame = null;
 let puzzlePrompt = null;
@@ -21,6 +22,17 @@ function startStageTwo() {
     
     if (activeGame) activeGame.stop();
     activeGame = TargetShooterGame;
+    
+    activeGame.start(() => {
+        startStageThree();
+    });
+}
+
+function startStageThree() {
+    if (puzzlePrompt) puzzlePrompt.innerText = "Memorize and repeat the color sequence!";
+    
+    if (activeGame) activeGame.stop();
+    activeGame = MemoryGame;
     
     activeGame.start(() => {
         if (activeGame) activeGame.stop();
@@ -129,6 +141,12 @@ function renderVideo() {
     }
 
     ctx.restore();
+    
+    // Draw UI elements (text, numbers) without mirror transform
+    if (activeGame && activeGame.drawUI) {
+        activeGame.drawUI(ctx);
+    }
+    
     requestAnimationFrame(renderVideo);
 }
 
